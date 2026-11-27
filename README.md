@@ -31,8 +31,8 @@
 
 ```bash
 # 1. 克隆仓库
-git clone https://github.com/baimocn/baimo-studio.git
-cd baimo-studio
+git clone https://github.com/baimocn/baimo-studio-video.git
+cd baimo-studio-video
 
 # 2. 配置环境变量
 cp .env.example .env
@@ -50,8 +50,8 @@ docker compose up -d
 
 ```bash
 # 1. 克隆仓库
-git clone https://github.com/baimocn/baimo-studio.git
-cd baimo-studio
+git clone https://github.com/baimocn/baimo-studio-video.git
+cd baimo-studio-video
 
 # 2. 后端
 cd backend
@@ -92,11 +92,12 @@ pyinstaller --noconfirm build_exe.spec
 | `AGNES_API_BASE` | Agnes API 地址 | `https://apihub.agnes-ai.com` |
 | `DATABASE_URL` | 数据库连接字符串 | `sqlite+aiosqlite:///./data/agnes.db` |
 | `CORS_ORIGINS` | 允许的跨域来源 | `http://localhost:5180` |
+| `JWT_SECRET` | 登录令牌签名密钥（生产环境务必改成随机强密钥） | `dev-only-insecure-secret-change-me` |
 
 ## 项目结构
 
 ```
-baimo-studio/
+baimo-studio-video/
 ├── backend/
 │   ├── app/
 │   │   ├── api/          # API 路由（image, video, prompt, ...）

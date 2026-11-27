@@ -112,3 +112,6 @@ desktop.ini
 .idea/
 .vscode/
 *.swp
+
+# golutra 本地机器状态（勿入库）
+.golutra/local.json

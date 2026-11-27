@@ -19,6 +19,12 @@ class Settings(BaseSettings):
 
     cors_origins: str = "http://localhost:5180,http://localhost:5188"
 
+    # JWT（登录令牌）。jwt_secret 务必在 .env 中改成随机强密钥，
+    # 默认值仅供本地开发，生产环境切勿使用。
+    jwt_secret: str = "dev-only-insecure-secret-change-me"
+    jwt_algorithm: str = "HS256"
+    jwt_expire_days: int = 7
+
     def update_api_key(self, new_key: str) -> None:
         self.agnes_api_key = new_key
         lines = ENV_PATH.read_text(encoding="utf-8").splitlines()
